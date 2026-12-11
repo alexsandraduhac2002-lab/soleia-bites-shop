@@ -40,3 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .claude/
+
+/app/generated/prisma
+
+# SQLite database (local data, not code)
+*.db
+*.db-journal
