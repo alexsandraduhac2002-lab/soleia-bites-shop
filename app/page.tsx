@@ -1,12 +1,14 @@
 import Link from "next/link";
+import { db } from "@/lib/db";
 
-// This is a Server Component (no "use client" at the top), so it runs on
-// the server and sends ready-made HTML to the browser. We don't need
-// useState or onClick here, so that's exactly what we want.
-export default function Home() {
+export default async function Home() {
+  const bestSellers = await db.product.findMany({
+    where: { bestSeller: true, available: true },
+    take: 3,
+  });
+
   return (
     <div className="flex flex-1 flex-col bg-amber-50">
-      {/* Hero section */}
       <main className="flex flex-1 flex-col items-center justify-center px-6 py-24 text-center">
         <span className="text-sm font-medium uppercase tracking-widest text-amber-700">
           Soleia Bites
@@ -27,7 +29,34 @@ export default function Home() {
         </Link>
       </main>
 
-      {/* Feature cards */}
+      {bestSellers.length > 0 && (
+        <section className="px-6 pb-16 sm:px-16">
+          <h2 className="text-center text-2xl font-semibold text-zinc-900">
+            Best Sellers
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {bestSellers.map((product) => (
+              <Link
+                key={product.id}
+                href={`/menu/${product.id}`}
+                className="rounded-2xl bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md"
+              >
+                <div className="text-4xl">{product.imageEmoji}</div>
+                <h3 className="mt-3 text-lg font-semibold text-zinc-900">
+                  {product.name}
+                </h3>
+                <p className="mt-2 text-sm text-zinc-600">
+                  {product.description}
+                </p>
+                <p className="mt-2 font-medium text-amber-700">
+                  ₱{product.price.toFixed(2)}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="grid grid-cols-1 gap-6 px-6 pb-24 sm:grid-cols-3 sm:px-16">
         <FeatureCard
           emoji="🥐"
@@ -49,9 +78,7 @@ export default function Home() {
   );
 }
 
-// A small reusable piece, kept in the same file for now since it's only
-// used here. Once we have more pages, shared pieces like this move into
-// their own file under a components/ folder.
+// move to components/ if reused elsewhere
 function FeatureCard({
   emoji,
   title,

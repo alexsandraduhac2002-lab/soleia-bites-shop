@@ -20,5 +20,31 @@ model Product {
   category    String // e.g. "Bread", "Cake", "Cookie" — a plain string for now
   imageEmoji  String   @default("🥐") // stand-in for a real photo, for now
   available   Boolean  @default(true) // powers a "Sold out today" toggle
+  bestSeller  Boolean  @default(false) // manually marked by the admin, shown on the home page
   createdAt   DateTime @default(now())
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  status    String      @default("pending") // pending, fulfilled, cancelled
+  createdAt DateTime    @default(now())
+  items     OrderItem[]
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Float // snapshot of product.price at order time, so later price changes don't rewrite past orders
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
 }

@@ -1,8 +1,3 @@
-// This component has no "use client" at the top, and doesn't need one.
-// A <form action={...}> that calls a Server Action needs no useState,
-// no onSubmit, no fetch — the browser submits the form, and Next.js
-// routes it straight to the server function. It's a Server Component.
-
 type Product = {
   id: number;
   name: string;
@@ -11,6 +6,7 @@ type Product = {
   category: string;
   imageEmoji: string;
   available: boolean;
+  bestSeller: boolean;
 };
 
 export default function ProductForm({
@@ -22,7 +18,7 @@ export default function ProductForm({
 }) {
   return (
     <form action={action} className="mt-8 flex flex-col gap-4">
-      {/* Only present on the edit form — createProduct doesn't read it. */}
+      {/* edit only */}
       {product && <input type="hidden" name="id" value={product.id} />}
 
       <label className="flex flex-col gap-1 text-sm font-medium text-zinc-700">
@@ -88,6 +84,15 @@ export default function ProductForm({
           defaultChecked={product?.available ?? true}
         />
         Available (uncheck for &quot;Sold out today&quot;)
+      </label>
+
+      <label className="flex items-center gap-2 text-sm font-medium text-zinc-700">
+        <input
+          type="checkbox"
+          name="bestSeller"
+          defaultChecked={product?.bestSeller ?? false}
+        />
+        Best Seller (shows on the home page)
       </label>
 
       <button

@@ -2,9 +2,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { deleteProduct } from "@/lib/actions";
 
-// Note: this page has no login check yet — anyone who knows the URL
-// can reach it. That's fine for now; we'll add admin authentication
-// as its own later step, once the CRUD itself is solid.
+// TODO: add auth, no login check yet
 export default async function AdminProductsPage() {
   const products = await db.product.findMany({ orderBy: { id: "asc" } });
 
@@ -12,12 +10,20 @@ export default async function AdminProductsPage() {
     <div className="mx-auto max-w-3xl px-6 py-16">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-semibold text-zinc-900">Products</h1>
-        <Link
-          href="/admin/products/new"
-          className="rounded-full bg-amber-700 px-5 py-2 text-sm font-medium text-white hover:bg-amber-800"
-        >
-          + Add Product
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link
+            href="/admin/orders"
+            className="text-sm text-amber-700 hover:underline"
+          >
+            View Orders
+          </Link>
+          <Link
+            href="/admin/products/new"
+            className="rounded-full bg-amber-700 px-5 py-2 text-sm font-medium text-white hover:bg-amber-800"
+          >
+            + Add Product
+          </Link>
+        </div>
       </div>
 
       <table className="mt-8 w-full text-left text-sm">
@@ -38,7 +44,7 @@ export default async function AdminProductsPage() {
               </td>
               <td className="py-3 text-zinc-600">{product.category}</td>
               <td className="py-3 text-zinc-600">
-                ${product.price.toFixed(2)}
+                ₱{product.price.toFixed(2)}
               </td>
               <td className="py-3">
                 {product.available ? (
@@ -54,8 +60,6 @@ export default async function AdminProductsPage() {
                 >
                   Edit
                 </Link>
-                {/* A form is the standard way to call a Server Action
-                    that changes data — no onClick/fetch needed. */}
                 <form
                   action={deleteProduct}
                   className="ml-4 inline"

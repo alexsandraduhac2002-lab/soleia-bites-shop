@@ -1,8 +1,6 @@
 import { db as prisma } from "../lib/db";
 
-// Starting data for the shop. Running this script wipes the Product
-// table and refills it, so it's safe to re-run whenever you want a
-// clean slate (e.g. after testing delete/update in the admin pages).
+// wipes + refills products, re-run anytime for a clean slate
 const products = [
   {
     name: "Classic Croissant",

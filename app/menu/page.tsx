@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
 
-// async + a direct await — this runs on the server, before any HTML is
-// sent to the browser. No useState, no useEffect, no loading spinner.
 export default async function MenuPage() {
   const products = await db.product.findMany({
     orderBy: { category: "asc" },
@@ -10,7 +8,11 @@ export default async function MenuPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-3xl font-semibold text-zinc-900">Our Menu</h1>
+      <Link href="/" className="text-sm text-amber-700 hover:underline">
+        ← Back to home
+      </Link>
+
+      <h1 className="mt-6 text-3xl font-semibold text-zinc-900">Our Menu</h1>
       <p className="mt-2 text-zinc-600">
         Everything below is baked fresh. Tap an item for details.
       </p>
@@ -33,7 +35,7 @@ export default async function MenuPage() {
                 </span>
               </span>
               <span className="font-medium text-zinc-900">
-                ${product.price.toFixed(2)}
+                ₱{product.price.toFixed(2)}
               </span>
             </Link>
           </li>
