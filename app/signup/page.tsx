@@ -6,10 +6,10 @@ export default function UsersPage() {
         <div className="flex flex-1 flex-col items-center justify-center bg-amber-50 px-6 py-24">
             <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-sm">
                 <h1 className="text-center text-2xl font-semibold text-zinc-900">
-                    Login
+                    Create your account
                 </h1>
                 <p className="mt-2 text-center text-sm text-zinc-600">
-                    Sign in to your account
+                    Sign up to access our menu and place orders online.
                 </p>
 
                 <form action={loginUser} className="mt-6 flex flex-col gap-4">
@@ -40,6 +40,22 @@ export default function UsersPage() {
                             type="password"
                             name="password"
                             id="password"
+                            required
+                            className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-amber-700 focus:outline-none"
+                        />
+                    </div>
+
+                    <div>
+                        <label
+                            htmlFor="confirmPassword"
+                            className="block text-sm font-medium text-zinc-700"
+                        >
+                            Confirm Password
+                        </label>
+                        <input
+                            type="password"
+                            name="confirmPassword"
+                            id="confirmPassword"
                             required
                             className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-amber-700 focus:outline-none"
                         />

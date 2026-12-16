@@ -35,10 +35,11 @@ async function OrderConfirmation({
     notFound();
   }
 
-  const total = order.items.reduce(
+  const itemsTotal = order.items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,
   );
+  const total = itemsTotal + (order.deliveryFee ?? 0);
 
   return (
     <>
@@ -66,6 +67,19 @@ async function OrderConfirmation({
           </li>
         ))}
       </ul>
+
+      {order.deliveryAddress && (
+        <div className="mt-4 flex items-center justify-between border-t border-zinc-200 pt-4 text-sm">
+          <span className="text-zinc-600">
+            Delivery to {order.deliveryAddress}
+          </span>
+          <span className="text-zinc-900">
+            {order.deliveryFee != null
+              ? `₱${order.deliveryFee.toFixed(2)}`
+              : "Fee pending"}
+          </span>
+        </div>
+      )}
 
       <div className="mt-4 flex items-center justify-between border-t border-zinc-200 pt-4">
         <span className="font-medium text-zinc-900">Total</span>

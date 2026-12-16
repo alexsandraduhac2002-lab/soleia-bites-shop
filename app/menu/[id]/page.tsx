@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
-import AddToCartButton from "@/components/AddToCartButton";
+import PurchasePanel from "@/components/PurchasePanel";
 
 export default function ProductPage({
   params,
@@ -47,6 +47,9 @@ async function ProductDetail({
   }
 
   return (
+    // outer wrapper: emoji (kaliwa) + text info (kanan), magkatabi — items-start
+    // para nasa taas ang pagkakahanay nila (hindi dapat items-center, kasi mas
+    // mataas ang text block kaysa emoji)
     <div className="mt-6 flex items-start gap-6">
       <span className="text-7xl">{product.imageEmoji}</span>
       <div>
@@ -57,13 +60,14 @@ async function ProductDetail({
           {product.category}
         </p>
         <p className="mt-4 text-zinc-600">{product.description}</p>
-        <p className="mt-4 text-2xl font-semibold text-zinc-900">
-          ₱{product.price.toFixed(2)}
-        </p>
         {!product.available && (
           <p className="mt-2 font-medium text-red-600">Sold out today</p>
         )}
-        <AddToCartButton
+
+        {/* price, quantity, at mga buttons — lahat dito na sa PurchasePanel,
+            kasi dito nakadeklara ang quantity state, kailangan nila ito
+            ibahagi (share) */}
+        <PurchasePanel
           productId={product.id}
           name={product.name}
           price={product.price}

@@ -1,32 +1,11 @@
 "use client";
 
-import { useState, useTransition } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart-context";
 import CartItemRow from "@/components/CartItemRow";
-import { placeOrder } from "@/lib/order-actions";
 
 export default function CartPage() {
-  const { items, subtotal, clear } = useCart();
-  const [isPending, startTransition] = useTransition();
-  const [error, setError] = useState<string | null>(null);
-  const router = useRouter();
-
-  function handlePlaceOrder() {
-    setError(null);
-    startTransition(async () => {
-      const orderId = await placeOrder(
-        items.map((i) => ({ productId: i.productId, quantity: i.quantity })),
-      );
-      if (orderId === null) {
-        setError("Something went wrong placing your order. Try again.");
-        return;
-      }
-      clear();
-      router.push(`/order/confirmation?id=${orderId}`);
-    });
-  }
+  const { items, subtotal } = useCart();
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-16">
@@ -55,16 +34,12 @@ export default function CartPage() {
             </span>
           </div>
 
-          {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
-
-          <button
-            type="button"
-            onClick={handlePlaceOrder}
-            disabled={isPending}
-            className="mt-6 w-full rounded-full bg-amber-700 px-6 py-3 font-medium text-white hover:bg-amber-800 disabled:opacity-60"
+          <Link
+            href="/cart/checkout"
+            className="mt-6 block w-full rounded-full bg-amber-700 px-6 py-3 text-center font-medium text-white hover:bg-amber-800"
           >
-            {isPending ? "Placing Order…" : "Place Order"}
-          </button>
+            Place Order
+          </Link>
         </>
       )}
     </div>
